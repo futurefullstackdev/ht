@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Torn City Casino - Premium Gaming Experience</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Background Effects -->
+    <div class="bg-effects">
+        <div class="neon-grid"></div>
+        <div class="floating-particles"></div>
+    </div>
+
+    <!-- Login Screen -->
+    <div id="loginScreen" class="screen active">
+        <div class="login-container">
+            <div class="casino-logo">
+                <i class="fas fa-dice"></i>
+                <h1>TORN CASINO</h1>
+                <p class="tagline">Where Legends Are Made</p>
+            </div>
+            
+            <div class="login-form">
+                <h2>Enter the Elite Gaming Zone</h2>
+                <div class="input-group">
+                    <label for="apiKey">Torn City API Key</label>
+                    <input type="password" id="apiKey" placeholder="Enter your API key" required>
+                    <div class="input-help">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Get your API key from Torn City Settings</span>
+                    </div>
+                </div>
+                
+                <div class="payment-verification">
+                    <h3>Payment Verification Required</h3>
+                    <p>To access the casino, you must send money to <strong>Malaki4366</strong></p>
+                    <div class="payment-info">
+                        <div class="payment-detail">
+                            <span class="label">Recipient:</span>
+                            <span class="value">Malaki4366</span>
+                        </div>
+                        <div class="payment-detail">
+                            <span class="label">Minimum Amount:</span>
+                            <span class="value">$100,000</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <button id="loginBtn" class="login-btn">
+                    <span class="btn-text">Access Casino</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                
+                <div class="login-status" id="loginStatus"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Casino Screen -->
+    <div id="casinoScreen" class="screen">
+        <!-- Header -->
+        <header class="casino-header">
+            <div class="header-left">
+                <div class="logo-small">
+                    <i class="fas fa-dice"></i>
+                    <span>TORN CASINO</span>
+                </div>
+            </div>
+            
+            <div class="header-center">
+                <div class="user-stats">
+                    <div class="stat">
+                        <i class="fas fa-coins"></i>
+                        <span id="userMoney">$0</span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-trophy"></i>
+                        <span id="userLevel">Level 1</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <div class="user-info">
+                    <span id="userName">Player</span>
+                    <button id="logoutBtn" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="casino-main">
+            <!-- Game Selection -->
+            <div class="games-grid">
+                <div class="game-card" data-game="slots">
+                    <div class="game-icon">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <h3>Slot Machine</h3>
+                    <p>Spin to win big jackpots</p>
+                    <div class="game-stats">
+                        <span>RTP: 96.5%</span>
+                        <span>Max Win: 1000x</span>
+                    </div>
+                </div>
+                
+                <div class="game-card" data-game="blackjack">
+                    <div class="game-icon">
+                        <i class="fas fa-spade"></i>
+                    </div>
+                    <h3>Blackjack</h3>
+                    <p>Beat the dealer to 21</p>
+                    <div class="game-stats">
+                        <span>RTP: 99.4%</span>
+                        <span>House Edge: 0.6%</span>
+                    </div>
+                </div>
+                
+                <div class="game-card" data-game="roulette">
+                    <div class="game-icon">
+                        <i class="fas fa-circle"></i>
+                    </div>
+                    <h3>Roulette</h3>
+                    <p>Place your bets and spin</p>
+                    <div class="game-stats">
+                        <span>RTP: 97.3%</span>
+                        <span>Max Payout: 35:1</span>
+                    </div>
+                </div>
+                
+                <div class="game-card" data-game="poker">
+                    <div class="game-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Video Poker</h3>
+                    <p>Five-card draw poker</p>
+                    <div class="game-stats">
+                        <span>RTP: 98.9%</span>
+                        <span>Royal Flush: 4000x</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Game Screens -->
+    <div id="gameScreen" class="screen">
+        <div class="game-header">
+            <button id="backToLobby" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+                Back to Lobby
+            </button>
+            <div class="game-title">
+                <h2 id="currentGameTitle">Game</h2>
+            </div>
+            <div class="game-balance">
+                <span>Balance: $<span id="gameBalance">0</span></span>
+            </div>
+        </div>
+        
+        <div class="game-container">
+            <!-- Slot Machine Game -->
+            <div id="slotsGame" class="game-content">
+                <div class="slots-machine">
+                    <div class="slots-display">
+                        <div class="reel" id="reel1">
+                            <div class="symbol">🍒</div>
+                        </div>
+                        <div class="reel" id="reel2">
+                            <div class="symbol">🍋</div>
+                        </div>
+                        <div class="reel" id="reel3">
+                            <div class="symbol">🍊</div>
+                        </div>
+                    </div>
+                    <div class="slots-controls">
+                        <div class="bet-controls">
+                            <label>Bet Amount:</label>
+                            <input type="number" id="slotsBet" value="100" min="10" max="10000" step="10">
+                        </div>
+                        <button id="spinBtn" class="spin-btn">
+                            <i class="fas fa-play"></i>
+                            SPIN
+                        </button>
+                    </div>
+                    <div class="slots-result" id="slotsResult"></div>
+                </div>
+            </div>
+            
+            <!-- Blackjack Game -->
+            <div id="blackjackGame" class="game-content">
+                <div class="blackjack-table">
+                    <div class="dealer-area">
+                        <h3>Dealer</h3>
+                        <div class="cards" id="dealerCards"></div>
+                        <div class="hand-value" id="dealerValue">0</div>
+                    </div>
+                    
+                    <div class="player-area">
+                        <h3>Player</h3>
+                        <div class="cards" id="playerCards"></div>
+                        <div class="hand-value" id="playerValue">0</div>
+                    </div>
+                    
+                    <div class="blackjack-controls">
+                        <div class="bet-controls">
+                            <label>Bet Amount:</label>
+                            <input type="number" id="blackjackBet" value="100" min="10" max="10000" step="10">
+                        </div>
+                        <div class="game-buttons">
+                            <button id="dealBtn" class="deal-btn">Deal</button>
+                            <button id="hitBtn" class="hit-btn" disabled>Hit</button>
+                            <button id="standBtn" class="stand-btn" disabled>Stand</button>
+                            <button id="doubleBtn" class="double-btn" disabled>Double</button>
+                        </div>
+                    </div>
+                    
+                    <div class="blackjack-result" id="blackjackResult"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-overlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p>Verifying payment and accessing casino...</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="torn-api.js"></script>
+    <script src="anti-cheat.js"></script>
+    <script src="casino-games.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
